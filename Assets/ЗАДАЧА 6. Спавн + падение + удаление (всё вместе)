@@ -1,0 +1,32 @@
+using UnityEngine;
+
+public class Task6_SpawnFallDestroy : MonoBehaviour
+{
+    public GameObject coinPrefab;
+    int spawnedCount = 8;
+
+    void Start()
+    {
+        // Создаём 8 монет
+        for (int i = 0; i < spawnedCount; i++)
+        {
+            float randomX = Random.Range(-4f, 4f);
+            float randomZ = Random.Range(-4f, 4f);
+
+            Vector3 spawnPosition = new Vector3(randomX, 6f, randomZ);
+
+            Instantiate(coinPrefab, spawnPosition, Quaternion.identity);
+        }
+    }
+
+    void Update()
+    {
+        // Проверяем количество монет раз в секунду
+        if (Time.frameCount % 60 == 0)
+        {
+            int coinsCount = FindObjectsOfType<Task5_CoinFall>().Length;
+
+            Debug.Log("Монет на сцене: " + coinsCount);
+        }
+    }
+}
