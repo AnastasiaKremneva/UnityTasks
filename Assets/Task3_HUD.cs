@@ -1,10 +1,9 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class Task3_HUD : MonoBehaviour
 {
-    public TMPro.TextMashProUGUI scoreText;
+    public TextMeshProUGUI scoreText;
 
    void Start()
     {
